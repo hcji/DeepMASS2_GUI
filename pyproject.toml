@@ -8,7 +8,7 @@ version = "2.1.0"
 description = "DeepMASS v2.1: metabolite annotation, SpecMatching and mechanism explanation"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "GPL-3.0"}
+license = {text = "AGPL-3.0"}
 dependencies = [
     "numpy==1.24.3",
     "pandas==2.0.3",

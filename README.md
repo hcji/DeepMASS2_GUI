@@ -139,7 +139,7 @@ WeChat Official Account: Chemocoder
 
 ### License
 
-GPL-3.0, see [`LICENSE`](LICENSE).
+GNU Affero General Public License v3.0 (AGPL-3.0), see [`LICENSE`](LICENSE).
 
 ---
 
@@ -280,4 +280,4 @@ WeChat 公众号：Chemocoder
 
 ### 许可
 
-GPL-3.0，见 [`LICENSE`](LICENSE)。
+GNU Affero 通用公共许可证 v3.0（AGPL-3.0），见 [`LICENSE`](LICENSE)。
