@@ -79,7 +79,7 @@ python -m deepmass.cli explain --input examples\all_casmi\all_casmi.mgf --output
 
 ### Windows executable
 
-A standalone Windows GUI executable is provided at `dist/DeepMASS.exe`; no Python environment is required. On first launch it automatically downloads the required data files (open-source reference library) and Spec2Vec model files from the GitHub release; the optional local LLM is downloaded from its original host. You can also pre-place `data/` and `model/` next to the executable or set `DEEPMASS_HOME`, `DEEPMASS_DATA_DIR`, or `DEEPMASS_MODEL_DIR`.
+A standalone Windows GUI executable is available from the [v2.1.0 release](https://github.com/hcji/DeepMASS2_GUI/releases/tag/v2.1.0) (`DeepMASS.exe`) or built locally to `dist/DeepMASS.exe`; no Python environment is required. On first launch it automatically downloads the required data files (open-source reference library) and Spec2Vec model files from the GitHub release; the optional local LLM is downloaded from its original host. You can also pre-place `data/` and `model/` next to the executable or set `DEEPMASS_HOME`, `DEEPMASS_DATA_DIR`, or `DEEPMASS_MODEL_DIR`.
 
 The default sample spectrum is CASMI `challenge_2`.
 
@@ -215,7 +215,7 @@ python -m deepmass.cli explain --input examples\all_casmi\all_casmi.mgf --output
 
 ### Windows 可执行文件
 
-已提供独立 Windows GUI 可执行文件 `dist/DeepMASS.exe`，无需 Python 环境即可运行。首次启动时会从 GitHub release 自动下载所需的数据文件（开源版参考库）和 Spec2Vec 模型文件；可选的本地 LLM 从其原始地址下载。也可以将 `data/` 和 `model/` 目录预先放在可执行文件同级目录，或设置 `DEEPMASS_HOME`、`DEEPMASS_DATA_DIR`、`DEEPMASS_MODEL_DIR`。
+可从 [v2.1.0 release](https://github.com/hcji/DeepMASS2_GUI/releases/tag/v2.1.0) 下载独立 Windows GUI 可执行文件 `DeepMASS.exe`，也可在本地打包到 `dist/DeepMASS.exe`，无需 Python 环境即可运行。首次启动时会从 GitHub release 自动下载所需的数据文件（开源版参考库）和 Spec2Vec 模型文件；可选的本地 LLM 从其原始地址下载。也可以将 `data/` 和 `model/` 目录预先放在可执行文件同级目录，或设置 `DEEPMASS_HOME`、`DEEPMASS_DATA_DIR`、`DEEPMASS_MODEL_DIR`。
 
 默认示例谱图为 CASMI 的 `challenge_2`。
 
