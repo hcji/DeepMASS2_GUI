@@ -20,6 +20,8 @@ def main() -> int:
         "--onefile", "--windowed",
         "--name", "DeepMASS",
         "--add-data", "deepmass/gui/resources;deepmass/gui/resources",
+        "--add-data", "examples/all_casmi/all_casmi.mgf;examples/all_casmi",
+        "--add-data", "data/mechanism_kb;data/mechanism_kb",
         "--collect-submodules", "deepmass",
         "--collect-data", "matchms",
         "--collect-data", "rdkit",

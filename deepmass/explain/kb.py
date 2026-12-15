@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import threading
 from pathlib import Path
 from typing import Iterable
@@ -19,7 +20,14 @@ from deepmass.paths import app_dir
 
 def _kb_dir() -> Path:
     env = os.environ.get("DEEPMASS_KB_DIR")
-    return Path(env) if env else app_dir() / "data" / "mechanism_kb"
+    if env:
+        return Path(env)
+    meipass = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and meipass:
+        bundled = Path(meipass) / "data" / "mechanism_kb"
+        if bundled.is_dir():
+            return bundled
+    return app_dir() / "data" / "mechanism_kb"
 
 
 class MechanismKB:

@@ -68,7 +68,15 @@ def model_dir() -> Path:
 
 
 def examples_dir() -> Path:
-    return Path(os.environ.get("DEEPMASS_EXAMPLE_DIR", app_dir() / "examples")).resolve()
+    env = os.environ.get("DEEPMASS_EXAMPLE_DIR")
+    if env:
+        return Path(env).resolve()
+    meipass = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and meipass:
+        bundled = Path(meipass) / "examples"
+        if bundled.is_dir():
+            return bundled.resolve()
+    return (app_dir() / "examples").resolve()
 
 
 # ------------------------------------------------------------------ asset names
