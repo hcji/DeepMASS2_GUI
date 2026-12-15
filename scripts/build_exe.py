@@ -13,6 +13,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _ca_bundle() -> Path | None:
+    try:
+        import certifi
+        path = Path(certifi.where())
+        if path.is_file():
+            return path
+    except Exception:
+        pass
+    for candidate in (
+        Path(sys.prefix) / "Library" / "ssl" / "cacert.pem",
+        Path(sys.prefix) / "ssl" / "cacert.pem",
+    ):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 def main() -> int:
     cmd = [
         sys.executable, "-m", "PyInstaller",
@@ -31,8 +48,12 @@ def main() -> int:
         "--hidden-import", "molmass",
         "--exclude-module", "pytest",
         "--exclude-module", "tkinter",
-        "DeepMASS.py",
     ]
+    ca = _ca_bundle()
+    if ca is not None:
+        cmd.extend(["--add-data", f"{ca};ssl"])
+        cmd.extend(["--add-data", f"{ca};certifi"])
+    cmd.append("DeepMASS.py")
     return subprocess.call(cmd, cwd=str(ROOT))
 
 

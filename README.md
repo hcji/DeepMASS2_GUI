@@ -77,17 +77,22 @@ python -m deepmass.cli specmatching --input examples\all_casmi\all_casmi.mgf --o
 python -m deepmass.cli explain --input examples\all_casmi\all_casmi.mgf --output out\explain.json
 ```
 
-### Windows executable
+### Windows installer
 
-A standalone Windows GUI executable is available from the [v2.1.0 release](https://github.com/hcji/DeepMASS2_GUI/releases/tag/v2.1.0) (`DeepMASS.exe`) or built locally to `dist/DeepMASS.exe`; no Python environment is required. On first launch it automatically downloads the required data files (open-source reference library) and Spec2Vec model files from the GitHub release; the optional local LLM is downloaded from its original host. You can also pre-place `data/` and `model/` next to the executable or set `DEEPMASS_HOME`, `DEEPMASS_DATA_DIR`, or `DEEPMASS_MODEL_DIR`.
+Download `DeepMASS_Setup_v2.1.0.exe` from the [v2.1.0 release](https://github.com/hcji/DeepMASS2_GUI/releases/tag/v2.1.0) and run the installer. It installs DeepMASS for the current user and creates Start Menu and desktop shortcuts.
+
+On first launch, the installed `DeepMASS.exe` automatically downloads the required data files (open-source reference library) and Spec2Vec model files from the GitHub release, and the optional local LLM from its original host. A progress dialog is shown, with resume and retry support. No Python environment is required. You can also pre-place `data/` and `model/` next to the executable or set `DEEPMASS_HOME`, `DEEPMASS_DATA_DIR`, or `DEEPMASS_MODEL_DIR`.
 
 The default sample spectrum is CASMI `challenge_2`.
 
-To rebuild the executable:
+To rebuild the executable and setup installer:
 
 ```bat
 python scripts\build_exe.py
+python scripts\build_installer.py
 ```
+
+(`build_installer.py` requires Inno Setup 6.)
 
 ### Data Preparation
 
@@ -213,17 +218,22 @@ python -m deepmass.cli specmatching --input examples\all_casmi\all_casmi.mgf --o
 python -m deepmass.cli explain --input examples\all_casmi\all_casmi.mgf --output out\explain.json
 ```
 
-### Windows 可执行文件
+### Windows 安装包
 
-可从 [v2.1.0 release](https://github.com/hcji/DeepMASS2_GUI/releases/tag/v2.1.0) 下载独立 Windows GUI 可执行文件 `DeepMASS.exe`，也可在本地打包到 `dist/DeepMASS.exe`，无需 Python 环境即可运行。首次启动时会从 GitHub release 自动下载所需的数据文件（开源版参考库）和 Spec2Vec 模型文件；可选的本地 LLM 从其原始地址下载。也可以将 `data/` 和 `model/` 目录预先放在可执行文件同级目录，或设置 `DEEPMASS_HOME`、`DEEPMASS_DATA_DIR`、`DEEPMASS_MODEL_DIR`。
+从 [v2.1.0 release](https://github.com/hcji/DeepMASS2_GUI/releases/tag/v2.1.0) 下载 `DeepMASS_Setup_v2.1.0.exe` 并运行安装程序。安装包会为当前用户安装 DeepMASS，并创建开始菜单和桌面快捷方式。
+
+首次启动时，安装后的 `DeepMASS.exe` 会自动从 GitHub release 下载所需的数据文件（开源版参考库）和 Spec2Vec 模型文件，并从原始地址下载可选的本地 LLM；下载过程显示进度窗口并支持断点续传和重试。无需 Python 环境即可运行。也可以将 `data/` 和 `model/` 目录预先放在可执行文件同级目录，或设置 `DEEPMASS_HOME`、`DEEPMASS_DATA_DIR`、`DEEPMASS_MODEL_DIR`。
 
 默认示例谱图为 CASMI 的 `challenge_2`。
 
-重新打包可执行文件：
+重新打包可执行文件和安装包：
 
 ```bat
 python scripts\build_exe.py
+python scripts\build_installer.py
 ```
+
+（`build_installer.py` 需要 Inno Setup 6。）
 
 ### 数据准备
 
