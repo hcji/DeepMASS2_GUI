@@ -27,6 +27,7 @@ def main() -> int:
         "--collect-data", "rdkit",
         "--collect-data", "ms_entropy",
         "--collect-data", "molmass",
+        "--collect-data", "certifi",
         "--hidden-import", "molmass",
         "--exclude-module", "pytest",
         "--exclude-module", "tkinter",
