@@ -80,6 +80,8 @@ def missing_assets(base_dir: str | Path | None = None,
 def _download(url: str, dest: Path, expected_size: int | None = None,
               min_size: int | None = None, label: str | None = None,
               progress=None) -> None:
+    import time
+
     import requests
 
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -89,60 +91,69 @@ def _download(url: str, dest: Path, expected_size: int | None = None,
         return
 
     part = dest.with_name(dest.name + ".part")
-    pos = part.stat().st_size if part.is_file() else 0
-    if expected_size is not None and pos > expected_size:
-        part.unlink()
-        pos = 0
-    if expected_size is not None and pos == expected_size:
-        os.replace(part, dest)
-        return
-
-    headers = {"User-Agent": "DeepMASS/2.1"}
-    if pos:
-        headers["Range"] = f"bytes={pos}-"
-    with requests.get(url, headers=headers, stream=True,
-                      timeout=(30, 180), allow_redirects=True) as resp:
-        if pos and resp.status_code == 416:
-            if _complete(part, expected_size=expected_size, min_size=min_size):
-                os.replace(part, dest)
-                return
-            part.unlink(missing_ok=True)
+    name = label or dest.name
+    last_exc: Exception | None = None
+    for attempt in range(5):
+        pos = part.stat().st_size if part.is_file() else 0
+        if expected_size is not None and pos > expected_size:
+            part.unlink()
             pos = 0
-            headers.pop("Range", None)
-            resp.close()
-            return _download(url, dest, expected_size=expected_size,
-                             min_size=min_size, label=label, progress=progress)
-        if pos and resp.status_code != 206:
-            # The server ignored Range; restart from the beginning.
-            pos = 0
-            part.unlink(missing_ok=True)
-        resp.raise_for_status()
-        content_length = int(resp.headers.get("Content-Length") or 0)
-        total = (pos + content_length) if content_length else (
-            expected_size or min_size or 0)
-        done = pos
-        mode = "ab" if pos else "wb"
-        name = label or dest.name
-        if progress:
-            progress(name, done, total)
-        with open(part, mode) as fh:
-            for chunk in resp.iter_content(chunk_size=1024 * 1024):
-                if not chunk:
+        if expected_size is not None and pos == expected_size:
+            os.replace(part, dest)
+            return
+        headers = {"User-Agent": "DeepMASS/2.1"}
+        if pos:
+            headers["Range"] = f"bytes={pos}-"
+        try:
+            with requests.get(url, headers=headers, stream=True,
+                              timeout=(30, 180), allow_redirects=True) as resp:
+                if pos and resp.status_code == 416:
+                    if _complete(part, expected_size=expected_size,
+                                 min_size=min_size):
+                        os.replace(part, dest)
+                        return
+                    part.unlink(missing_ok=True)
                     continue
-                fh.write(chunk)
-                done += len(chunk)
+                if pos and resp.status_code != 206:
+                    # The server ignored Range; restart from the beginning.
+                    pos = 0
+                    part.unlink(missing_ok=True)
+                resp.raise_for_status()
+                content_length = int(resp.headers.get("Content-Length") or 0)
+                total = (pos + content_length) if content_length else (
+                    expected_size or min_size or 0)
+                done = pos
+                mode = "ab" if pos else "wb"
                 if progress:
                     progress(name, done, total)
-    size = part.stat().st_size
-    if expected_size is not None and size != expected_size:
-        raise RuntimeError(
-            f"download incomplete for {dest.name}: {size} != {expected_size}")
-    if min_size is not None and size < min_size:
-        raise RuntimeError(
-            f"download incomplete for {dest.name}: {size} < {min_size}")
-    os.replace(part, dest)
-    if progress:
-        progress(label or dest.name, size, size or 1)
+                with open(part, mode) as fh:
+                    for chunk in resp.iter_content(chunk_size=1024 * 1024):
+                        if not chunk:
+                            continue
+                        fh.write(chunk)
+                        done += len(chunk)
+                        if progress:
+                            progress(name, done, total)
+            size = part.stat().st_size
+            if expected_size is not None and size != expected_size:
+                raise RuntimeError(
+                    f"download incomplete for {dest.name}: "
+                    f"{size} != {expected_size}")
+            if min_size is not None and size < min_size:
+                raise RuntimeError(
+                    f"download incomplete for {dest.name}: {size} < {min_size}")
+            os.replace(part, dest)
+            if progress:
+                progress(name, size, size or 1)
+            return
+        except Exception as exc:  # network/TLS interruption: resume and retry
+            last_exc = exc
+            if attempt < 4:
+                time.sleep(min(10, 2 * (attempt + 1)))
+                continue
+            raise
+    if last_exc is not None:
+        raise last_exc
 
 
 def ensure_runtime_assets(base_dir: str | Path | None = None,
