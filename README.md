@@ -96,7 +96,7 @@ python scripts\build_installer.py
 
 ### Data Preparation
 
-Prepare query spectra in MGF, MSP, or MAT format. Reference libraries are provided in `data/nist/` (default) and `data/opensource/`, and Spec2Vec models in `model/`. See the [DeepMASS handbook](http://deepmass.cn/handbooks.html) for data downloading, preparation, and input format details.
+Raw LC-MS/MS data must first be processed into DeepMASS-compatible MSP or MGF files using one of the supported preprocessing workflows: MZmine, XCMS, or MS-DIAL. Each spectrum should include `PRECURSOR_MZ` and `IONMODE` (required), and optionally `COMPOUND_NAME`, `ADDUCT` (defaults: `[M+H]+` for positive, `[M-H]-` for negative), and `FORMULA` to improve candidate ranking. See the [DeepMASS handbook](http://deepmass.cn/handbooks.html) for detailed workflows and input format specifications.
 
 ### Evaluation results
 
@@ -237,7 +237,7 @@ python scripts\build_installer.py
 
 ### 数据准备
 
-准备 MGF、MSP 或 MAT 格式的查询谱图。参考库位于 `data/nist/`（默认）和 `data/opensource/`，Spec2Vec 模型位于 `model/`。数据下载、准备和输入格式说明见 [DeepMASS 手册](http://deepmass.cn/handbooks.html)。
+原始 LC-MS/MS 数据需要先通过 MZmine、XCMS 或 MS-DIAL 等预处理流程转换为 DeepMASS 兼容的 MSP 或 MGF 文件。每条谱图应包含 `PRECURSOR_MZ` 和 `IONMODE`（必需），可选 `COMPOUND_NAME`、`ADDUCT`（默认正离子 `[M+H]+`、负离子 `[M-H]-`）以及 `FORMULA`（有助于提高候选排序准确度）。详细流程和输入格式见 [DeepMASS 手册](http://deepmass.cn/handbooks.html)。
 
 ### 评测结果
 
